@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>F1 2026 · The Season Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23e10600'/></svg>">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="speedlines"></div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">F1</span>
+    <span class="brand-year" id="seasonYear">2026</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="home">Home</button>
+    <button class="tab" data-tab="standings">Standings</button>
+    <button class="tab" data-tab="schedule">Schedule</button>
+    <button class="tab" data-tab="results">Last Race</button>
+    <button class="tab" data-tab="news">News</button>
+    <button class="tab" data-tab="gallery">Gallery</button>
+    <button class="tab" data-tab="replay">Race Replay</button>
+  </nav>
+  <button class="refresh" id="refreshBtn" title="Refresh data">⟳</button>
+</header>
+
+<main>
+  <!-- HOME: countdown hero + quick glance -->
+  <section class="tabpane active" id="tab-home">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-left">
+        <div class="kicker" id="nextKicker">NEXT GRAND PRIX</div>
+        <h1 class="hero-race" id="nextRaceName">Loading…</h1>
+        <div class="hero-circuit" id="nextCircuit">—</div>
+        <div class="hero-meta" id="nextMeta">—</div>
+        <div class="hero-links">
+          <a id="nextWiki" href="#" target="_blank" rel="noopener" class="pill">About the race →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="countdown" id="countdown">
+          <div class="cd-unit"><span id="cdD">--</span><label>days</label></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdH">--</span><label>hrs</label></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdM">--</span><label>min</label></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdS">--</span><label>sec</label></div>
+        </div>
+        <div class="cd-flag" id="cdFlag">LIGHTS OUT IN</div>
+      </div>
+    </div>
+
+    <div class="quickgrid">
+      <div class="qcard" id="qLeader">
+        <div class="qlabel">Drivers' leader</div>
+        <div class="qval" id="qLeaderName">—</div>
+        <div class="qsub" id="qLeaderPts">—</div>
+      </div>
+      <div class="qcard" id="qTeam">
+        <div class="qlabel">Constructors' leader</div>
+        <div class="qval" id="qTeamName">—</div>
+        <div class="qsub" id="qTeamPts">—</div>
+      </div>
+      <div class="qcard" id="qRound">
+        <div class="qlabel">Season progress</div>
+        <div class="qval" id="qRoundVal">—</div>
+        <div class="qsub" id="qRoundSub">—</div>
+      </div>
+      <div class="qcard" id="qLast">
+        <div class="qlabel">Last race winner</div>
+        <div class="qval" id="qLastName">—</div>
+        <div class="qsub" id="qLastRace">—</div>
+      </div>
+    </div>
+
+    <div class="home-news">
+      <div class="section-head">
+        <h2>Latest from the paddock</h2>
+        <button class="link-btn" data-jump="news">All news →</button>
+      </div>
+      <div class="news-row" id="homeNews"></div>
+    </div>
+  </section>
+
+  <!-- STANDINGS -->
+  <section class="tabpane" id="tab-standings">
+    <div class="section-head">
+      <h2>Championship Standings</h2>
+      <div class="toggle" id="standToggle">
+        <button class="tg active" data-kind="drivers">Drivers</button>
+        <button class="tg" data-kind="constructors">Constructors</button>
+      </div>
+    </div>
+    <div class="standings-wrap"><ol class="standings" id="standingsList"></ol></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="tabpane" id="tab-schedule">
+    <div class="section-head"><h2>2026 Race Calendar</h2></div>
+    <div class="schedule" id="scheduleList"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="tabpane" id="tab-results">
+    <div class="section-head"><h2 id="resultsTitle">Last Race Results</h2></div>
+    <div class="podium" id="podium"></div>
+    <div class="results-table-wrap">
+      <table class="results-table" id="resultsTable"></table>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="tabpane" id="tab-news">
+    <div class="section-head"><h2>F1 News</h2><span class="src">via BBC Sport</span></div>
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="tabpane" id="tab-gallery">
+    <div class="section-head">
+      <h2>Photo Gallery</h2>
+      <form class="search" id="wikiForm">
+        <input id="wikiQ" type="text" placeholder="Search F1 photos (e.g. Monaco Grand Prix)" value="Formula One Grand Prix" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- RACE REPLAY -->
+  <section class="tabpane" id="tab-replay">
+    <div class="section-head">
+      <h2 id="replayTitle">Race Replay</h2>
+      <span class="src">simulated from official results</span>
+    </div>
+
+    <div class="replay-shell">
+      <div class="replay-stage">
+        <canvas id="replayCanvas" width="900" height="520"></canvas>
+        <div class="replay-lap" id="replayLap">LAP 1 / --</div>
+        <div class="replay-legend" id="replayLeader">—</div>
+      </div>
+
+      <div class="replay-controls">
+        <button class="rp-btn" id="rpPlay" title="Play / Pause">▶</button>
+        <button class="rp-btn" id="rpReset" title="Restart">⟲</button>
+        <input class="rp-scrub" id="rpScrub" type="range" min="0" max="1000" value="0" />
+        <span class="rp-time" id="rpTime">0%</span>
+      </div>
+
+      <div class="replay-events">
+        <div class="re-head">Key events — click to watch</div>
+        <div class="re-list" id="replayEvents"></div>
+      </div>
+    </div>
+
+    <p class="replay-note">The race animation is a simulation built from the official
+      starting grid, final classification, pit windows and retirements. Click any event
+      to watch a focused replay clip — or open the real highlights on YouTube.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Data: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1 (Ergast)</a></span>
+  <span>News: <a href="https://www.bbc.co.uk/sport/formula1" target="_blank" rel="noopener">BBC Sport</a></span>
+  <span>Photos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></span>
+  <span id="updated">—</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- Replay event modal -->
+<div class="rp-modal" id="rpModal" hidden>
+  <div class="rp-modal-card">
+    <button class="rp-modal-close" id="rpModalClose" title="Close">✕</button>
+    <h3 class="rp-modal-title" id="rpModalTitle">Key moment</h3>
+    <div class="rp-modal-stage">
+      <canvas id="rpModalCanvas" width="760" height="430"></canvas>
+      <div class="rp-modal-lap" id="rpModalLap"></div>
+    </div>
+    <div class="rp-modal-controls">
+      <button class="rp-btn" id="rpModalPlay">▶</button>
+      <button class="rp-btn" id="rpModalReset">⟲</button>
+      <input class="rp-scrub" id="rpModalScrub" type="range" min="0" max="1000" value="0" />
+    </div>
+    <p class="rp-modal-desc" id="rpModalDesc"></p>
+    <a class="rp-modal-youtube" id="rpModalYt" href="#" target="_blank" rel="noopener">▶ Watch the real highlights on YouTube</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>

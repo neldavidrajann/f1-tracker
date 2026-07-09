@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "name": "f1-2026-tracker",
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/ergast/(.*)", "destination": "/api/ergast" },
+    { "source": "/api/news", "destination": "/api/news" },
+    { "source": "/api/wiki", "destination": "/api/wiki" }
+  ]
+}
