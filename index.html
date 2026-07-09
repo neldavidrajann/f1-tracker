@@ -17,22 +17,35 @@
     <span class="brand-mark">F1</span>
     <span class="brand-year" id="seasonYear">2026</span>
   </div>
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="home">Home</button>
-    <button class="tab" data-tab="standings">Standings</button>
-    <button class="tab" data-tab="schedule">Schedule</button>
-    <button class="tab" data-tab="results">Last Race</button>
-    <button class="tab" data-tab="news">News</button>
-    <button class="tab" data-tab="gallery">Gallery</button>
-    <button class="tab" data-tab="replay">Race Replay</button>
-  </nav>
   <button class="refresh" id="refreshBtn" title="Refresh data">⟳</button>
 </header>
+
+<!-- bottom mobile nav -->
+<nav class="bottomnav" id="bottomnav">
+  <button class="bnb active" data-tab="home"><span class="ic">🏠</span>Home</button>
+  <button class="bnb" data-tab="standings"><span class="ic">🏆</span>Stand.</button>
+  <button class="bnb" data-tab="schedule"><span class="ic">📅</span>Races</button>
+  <button class="bnb" data-tab="results"><span class="ic">🥇</span>Last</button>
+  <button class="bnb" data-tab="news"><span class="ic">📰</span>News</button>
+  <button class="bnb" data-tab="gallery"><span class="ic">🖼️</span>Gall.</button>
+  <button class="bnb" data-tab="replay"><span class="ic">🎬</span>Replay</button>
+</nav>
+
+<!-- top tab strip (desktop) -->
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="standings">Standings</button>
+  <button class="tab" data-tab="schedule">Schedule</button>
+  <button class="tab" data-tab="results">Last Race</button>
+  <button class="tab" data-tab="news">News</button>
+  <button class="tab" data-tab="gallery">Gallery</button>
+  <button class="tab" data-tab="replay">Race Replay</button>
+</nav>
 
 <main>
   <!-- HOME: countdown hero + quick glance -->
   <section class="tabpane active" id="tab-home">
-    <div class="hero">
+    <div class="hero" id="hero">
       <div class="hero-glow"></div>
       <div class="hero-left">
         <div class="kicker" id="nextKicker">NEXT GRAND PRIX</div>
@@ -60,7 +73,7 @@
     <div class="quickgrid">
       <div class="qcard" id="qLeader">
         <div class="qlabel">Drivers' leader</div>
-        <div class="qval" id="qLeaderName">—</div>
+        <div class="qval"><span class="qav-wrap" id="qLeaderAv"></span> <span id="qLeaderName">—</span></div>
         <div class="qsub" id="qLeaderPts">—</div>
       </div>
       <div class="qcard" id="qTeam">
@@ -75,7 +88,7 @@
       </div>
       <div class="qcard" id="qLast">
         <div class="qlabel">Last race winner</div>
-        <div class="qval" id="qLastName">—</div>
+        <div class="qval"><span class="qav-wrap" id="qLastAv"></span> <span id="qLastName">—</span></div>
         <div class="qsub" id="qLastRace">—</div>
       </div>
     </div>
